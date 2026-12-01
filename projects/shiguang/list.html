@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>全部商品 · 拾光小铺</title>
+  <link rel="icon" href="images/logo.svg">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/list.css">
+</head>
+
+<body>
+  <!-- ================= 页头 ================= -->
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="logo" href="index.html" title="拾光小铺首页">
+        <img src="images/logo.svg" alt="拾光小铺标志">
+        <span class="logo-text"><b>拾光小铺</b><i>SHIGUANG</i></span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="主导航">
+        <a class="nav-link" href="index.html">首页</a>
+        <a class="nav-link active" href="list.html">全部商品</a>
+        <a class="nav-link" href="about.html">关于我们</a>
+      </nav>
+
+      <div class="header-right">
+        <form class="search-box" action="list.html" method="get">
+          <input type="text" name="keyword" placeholder="搜商品" maxlength="20" aria-label="搜索商品">
+          <button type="submit" aria-label="搜索">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="M16.5 16.5 21 21"></path>
+            </svg>
+          </button>
+        </form>
+
+        <span class="user-area" id="userArea">
+          <a class="link-text" href="login.html">登录</a>
+          <a class="link-text" href="register.html">注册</a>
+        </span>
+
+        <a class="cart-btn" href="cart.html" title="购物车">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M3 4h2.2l2.2 11.5h11.2"></path>
+            <path d="M7.2 7h13.5l1.3 6.5"></path>
+            <circle cx="9" cy="19.5" r="1.5"></circle>
+            <circle cx="18" cy="19.5" r="1.5"></circle>
+          </svg>
+          购物车 <span class="cart-badge" id="cartBadge">0</span>
+        </a>
+
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="展开导航" aria-expanded="false">≡</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="page-head">
+      <h1>全部商品</h1>
+      <p id="resultInfo">一共 14 件，慢慢看</p>
+    </div>
+
+    <!-- 分类 + 排序工具条 -->
+    <div class="toolbar">
+      <div class="chips" id="chips">
+        <button class="chip on" type="button" data-cat="all">全部</button>
+        <button class="chip" type="button" data-cat="digital">数码配件</button>
+        <button class="chip" type="button" data-cat="desk">桌面用品</button>
+        <button class="chip" type="button" data-cat="travel">出行装备</button>
+        <button class="chip" type="button" data-cat="dorm">宿舍生活</button>
+      </div>
+
+      <div class="tool-right">
+        <span class="keyword-box" id="keywordBox" hidden>
+          关键词：<b id="keywordText"></b>
+          <a href="javascript:;" id="clearKeyword">清除</a>
+        </span>
+        <label for="sortSel">排序</label>
+        <select id="sortSel">
+          <option value="default">综合</option>
+          <option value="priceAsc">价格从低到高</option>
+          <option value="priceDesc">价格从高到低</option>
+          <option value="sales">销量优先</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="product-grid" id="listBox"></div>
+
+    <div class="empty" id="emptyBox" hidden>
+      <p>没有找到合适的商品。</p>
+      <p class="empty-sub">换个关键词，或者看看<a href="list.html">全部商品</a>。</p>
+    </div>
+  </main>
+
+  <!-- ================= 页脚 ================= -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-cols">
+        <div>
+          <h3>拾光小铺</h3>
+          <p>《Web 前端开发》课程作业里的小店。商品、价格、评价都是虚构的，页面上的功能是真实可点的。</p>
+        </div>
+        <div>
+          <h3>页面</h3>
+          <p>
+            <a href="index.html">首页</a><br>
+            <a href="list.html">全部商品</a><br>
+            <a href="cart.html">购物车</a><br>
+            <a href="login.html">登录</a> / <a href="register.html">注册</a><br>
+            <a href="about.html">关于我们</a>
+          </p>
+        </div>
+        <div>
+          <h3>联系</h3>
+          <p>
+            邮箱：shiguang@example.com<br>
+            地址：武汉工商学院 综合楼 401（虚构）<br>
+            时间：周一至周五 9:00 - 17:00
+          </p>
+        </div>
+      </div>
+      <p class="footer-bottom">© 2026 拾光小铺 · 本站仅用于课程演示，不涉及真实交易与支付</p>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" type="button">回到<br>顶部</button>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/list.js"></script>
+</body>
+</html>

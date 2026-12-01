@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>关于我们 · 拾光小铺</title>
+  <link rel="icon" href="images/logo.svg">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/about.css">
+</head>
+
+<body>
+  <!-- ================= 页头 ================= -->
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="logo" href="index.html" title="拾光小铺首页">
+        <img src="images/logo.svg" alt="拾光小铺标志">
+        <span class="logo-text"><b>拾光小铺</b><i>SHIGUANG</i></span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="主导航">
+        <a class="nav-link" href="index.html">首页</a>
+        <a class="nav-link" href="list.html">全部商品</a>
+        <a class="nav-link active" href="about.html">关于我们</a>
+      </nav>
+
+      <div class="header-right">
+        <form class="search-box" action="list.html" method="get">
+          <input type="text" name="keyword" placeholder="搜商品" maxlength="20" aria-label="搜索商品">
+          <button type="submit" aria-label="搜索">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="M16.5 16.5 21 21"></path>
+            </svg>
+          </button>
+        </form>
+
+        <span class="user-area" id="userArea">
+          <a class="link-text" href="login.html">登录</a>
+          <a class="link-text" href="register.html">注册</a>
+        </span>
+
+        <a class="cart-btn" href="cart.html" title="购物车">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M3 4h2.2l2.2 11.5h11.2"></path>
+            <path d="M7.2 7h13.5l1.3 6.5"></path>
+            <circle cx="9" cy="19.5" r="1.5"></circle>
+            <circle cx="18" cy="19.5" r="1.5"></circle>
+          </svg>
+          购物车 <span class="cart-badge" id="cartBadge">0</span>
+        </a>
+
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="展开导航" aria-expanded="false">≡</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="page-head">
+      <h1>关于拾光小铺</h1>
+      <p>一家开在浏览器里的小店，从选题到上架一共用了四周</p>
+    </div>
+
+    <!-- 小店来历 -->
+    <section class="about-grid">
+      <div class="about-text">
+        <h2>这家店是怎么来的</h2>
+        <p>《Web 前端开发》的课程考核可以自选题目，我挑了购物网站。真开店不现实，就把自己平时想买、又确实用得上的十四件东西放进来：耳机、键盘、鼠标、音箱、充电器、台灯、笔记本、马克杯、保温杯、烧水壶、背包、托特包、手表、墨镜。</p>
+        <p>页面全部用 HTML、CSS 和原生 JavaScript 手写，没有用框架，也没有搭后端。商品数据写在 <code>js/data.js</code> 里，购物车和注册信息存在浏览器的 localStorage，关掉浏览器还在，换台电脑就没了。</p>
+        <p>做得不算精致。轮播、筛选、表单校验这些该有的功能都能点；商品图来自 Unsplash，视频片段来自 Mixkit，文案自己写。</p>
+      </div>
+
+      <figure class="about-figure">
+        <img src="images/products/backpack.jpg" alt="通勤双肩包">
+        <figcaption>店里卖得不算快的一件：通勤双肩包，上架以来卖了 720 台。</figcaption>
+      </figure>
+    </section>
+
+    <!-- 挑货规矩 -->
+    <section class="sec">
+      <div class="sec-head">
+        <h2>挑东西的三条规矩</h2>
+        <p>写在前面，免得买回去不合适</p>
+      </div>
+      <ol class="rule-list">
+        <li>
+          <b>01</b>
+          <div>
+            <h3>先自己用两周</h3>
+            <p>每件商品上架前我都用过。耳机夹不夹头、键盘吵不吵室友、杯子漏不漏水，这些参数表上看不出来。</p>
+          </div>
+        </li>
+        <li>
+          <b>02</b>
+          <div>
+            <h3>缺点写在明面上</h3>
+            <p>详情页里那句“缺点也写在下面”不是客套。音箱低音一般、背包夏天闷背，这些都在商品介绍里说了。</p>
+          </div>
+        </li>
+        <li>
+          <b>03</b>
+          <div>
+            <h3>不凑单，不玩券</h3>
+            <p>全店只有满 199 减 20 一档活动，购物车里自动算。没有限时秒杀，也不会半夜改价格。</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 时间安排 -->
+    <section class="sec">
+      <div class="sec-head">
+        <h2>这四周做了什么</h2>
+        <p>按任务书的设计步骤排的</p>
+      </div>
+
+      <div class="timeline">
+        <div class="t-item">
+          <span class="t-time">第 6 周</span>
+          <span class="t-dot"><i></i></span>
+          <div class="t-body">
+            <h3>选题与规划</h3>
+            <p>定下购物网站的方向，列出七个页面和要做的功能，画了一张页面关系草图。</p>
+          </div>
+        </div>
+
+        <div class="t-item">
+          <span class="t-time">第 7 周</span>
+          <span class="t-dot"><i></i></span>
+          <div class="t-body">
+            <h3>素材与结构</h3>
+            <p>在 Unsplash 挑商品图，Mixkit 找两段桌面实拍，压尺寸、拼 logo，再把首页、列表、详情、购物车、登录、注册、关于我们这几个页面先建好。</p>
+          </div>
+        </div>
+
+        <div class="t-item">
+          <span class="t-time">第 8 周</span>
+          <span class="t-dot"><i></i></span>
+          <div class="t-body">
+            <h3>页面与交互</h3>
+            <p>先写公共样式，再一页一页做。轮播、筛选排序、购物车、表单校验都是这周写完的。</p>
+          </div>
+        </div>
+
+        <div class="t-item">
+          <span class="t-time">第 9 周</span>
+          <span class="t-dot"><i></i></span>
+          <div class="t-body">
+            <h3>测试与报告</h3>
+            <p>在 Chrome 和 Edge 里逐页点了一遍，改掉几个错位和空链接，然后整理课程报告。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 常见问题 -->
+    <section class="sec">
+      <div class="sec-head">
+        <h2>常被问到的</h2>
+      </div>
+      <div class="faq">
+        <div>
+          <h3>能真的下单买东西吗？</h3>
+          <p>不能。购物车和结算都是本地演示，没有支付接口，也不会发货。</p>
+        </div>
+        <div>
+          <h3>注册的账号存在哪？</h3>
+          <p>存在你这台电脑的浏览器里（localStorage），清理浏览器数据就会消失，别人也看不到。</p>
+        </div>
+        <div>
+          <h3>用了什么技术？</h3>
+          <p>HTML5 + CSS3 + 原生 JavaScript。轮播用 CSS transform，表单校验用正则，购物车用 localStorage。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 技术说明 -->
+    <section class="sec">
+      <div class="sec-head">
+        <h2>站点信息</h2>
+        <p>答辩时可能会问到的几个数字</p>
+      </div>
+      <table class="info-table">
+        <colgroup>
+          <col style="width: 30%">
+          <col style="width: 70%">
+        </colgroup>
+        <tbody>
+          <tr><th>页面数量</th><td>7 个（首页 + 6 个子页）</td></tr>
+          <tr><th>商品数量</th><td>14 件，分 4 个分类（数码配件 / 桌面用品 / 出行装备 / 宿舍生活）</td></tr>
+          <tr><th>样式文件</th><td>6 个 CSS 文件，公共样式放在 base.css</td></tr>
+          <tr><th>脚本文件</th><td>8 个 JS 文件，数据、公共方法、页面逻辑分开</td></tr>
+          <tr><th>本地存储</th><td>购物车 sg_cart、注册用户 sg_users、登录状态 sg_user</td></tr>
+          <tr><th>运行方式</th><td>双击 index.html 即可，不需要服务器</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <!-- ================= 页脚 ================= -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-cols">
+        <div>
+          <h3>拾光小铺</h3>
+          <p>《Web 前端开发》课程作业里的小店。商品、价格、评价都是虚构的，页面上的功能是真实可点的。</p>
+        </div>
+        <div>
+          <h3>页面</h3>
+          <p>
+            <a href="index.html">首页</a><br>
+            <a href="list.html">全部商品</a><br>
+            <a href="cart.html">购物车</a><br>
+            <a href="login.html">登录</a> / <a href="register.html">注册</a><br>
+            <a href="about.html">关于我们</a>
+          </p>
+        </div>
+        <div>
+          <h3>联系</h3>
+          <p>
+            邮箱：shiguang@example.com<br>
+            地址：武汉工商学院 综合楼 401（虚构）<br>
+            时间：周一至周五 9:00 - 17:00
+          </p>
+        </div>
+      </div>
+      <p class="footer-bottom">© 2026 拾光小铺 · 本站仅用于课程演示，不涉及真实交易与支付</p>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" type="button">回到<br>顶部</button>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+</body>
+</html>

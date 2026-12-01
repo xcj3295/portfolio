@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>商品详情 · 拾光小铺</title>
+  <link rel="icon" href="images/logo.svg">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/detail.css">
+</head>
+
+<body>
+  <!-- ================= 页头 ================= -->
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="logo" href="index.html" title="拾光小铺首页">
+        <img src="images/logo.svg" alt="拾光小铺标志">
+        <span class="logo-text"><b>拾光小铺</b><i>SHIGUANG</i></span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="主导航">
+        <a class="nav-link" href="index.html">首页</a>
+        <a class="nav-link active" href="list.html">全部商品</a>
+        <a class="nav-link" href="about.html">关于我们</a>
+      </nav>
+
+      <div class="header-right">
+        <form class="search-box" action="list.html" method="get">
+          <input type="text" name="keyword" placeholder="搜商品" maxlength="20" aria-label="搜索商品">
+          <button type="submit" aria-label="搜索">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="M16.5 16.5 21 21"></path>
+            </svg>
+          </button>
+        </form>
+
+        <span class="user-area" id="userArea">
+          <a class="link-text" href="login.html">登录</a>
+          <a class="link-text" href="register.html">注册</a>
+        </span>
+
+        <a class="cart-btn" href="cart.html" title="购物车">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M3 4h2.2l2.2 11.5h11.2"></path>
+            <path d="M7.2 7h13.5l1.3 6.5"></path>
+            <circle cx="9" cy="19.5" r="1.5"></circle>
+            <circle cx="18" cy="19.5" r="1.5"></circle>
+          </svg>
+          购物车 <span class="cart-badge" id="cartBadge">0</span>
+        </a>
+
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="展开导航" aria-expanded="false">≡</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="crumb">
+      <a href="index.html">首页</a> / <a href="list.html">全部商品</a> / <span id="crumbName">商品详情</span>
+    </div>
+
+    <!-- 商品不存在时显示这一块 -->
+    <div class="not-found" id="notFound" hidden>
+      <h1>没有这件商品</h1>
+      <p>可能是链接里的编号不对。回<a href="list.html">全部商品</a>看看？</p>
+    </div>
+
+    <section class="detail" id="detailBox">
+      <div class="gallery">
+        <img id="mainPic" src="images/products/lamp.jpg" alt="商品图片">
+        <p class="gallery-tip">商品图来自公开素材站，仅作演示</p>
+      </div>
+
+      <div class="info">
+        <span class="card-tag" id="catTag">桌面用品</span>
+        <h1 id="productName">商品名称</h1>
+        <p class="sub" id="productDesc">一句话描述</p>
+
+        <div class="price-line">
+          <span class="price"><small>¥</small><em id="productPrice">0</em></span>
+          <span class="price-old" id="productOld">¥0</span>
+          <span class="sales" id="productSales">已卖 0 件</span>
+        </div>
+
+        <ul class="promise">
+          <li>满 199 减 20，结算时自动扣</li>
+          <li>七天无理由退换，运费我们出</li>
+          <li>每周三、五下午图书馆门口自提</li>
+        </ul>
+
+        <div class="buy-row">
+          <span class="buy-label">数量</span>
+          <div class="stepper">
+            <button type="button" id="minusBtn" aria-label="减少数量">−</button>
+            <input type="text" id="qtyInput" value="1" aria-label="购买数量">
+            <button type="button" id="plusBtn" aria-label="增加数量">＋</button>
+          </div>
+          <span class="stock" id="stockText">现货 30 件</span>
+        </div>
+
+        <div class="buy-btns">
+          <button class="btn btn-line" id="addBtn" type="button">加入购物车</button>
+          <button class="btn btn-rust" id="buyBtn" type="button">立即购买</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 三个标签页 -->
+    <section class="tabs" id="tabsBox">
+      <div class="tab-head">
+        <button class="tab on" type="button" data-tab="intro">商品介绍</button>
+        <button class="tab" type="button" data-tab="spec">规格参数</button>
+        <button class="tab" type="button" data-tab="review">用户评价</button>
+      </div>
+
+      <div class="tab-body on" id="tab-intro">
+        <p id="introText">介绍文字</p>
+        <p class="intro-note">这件商品我自己用了大概三周。日常够用，缺点也写在下面，介意的话可以不买。</p>
+      </div>
+
+      <div class="tab-body" id="tab-spec">
+        <table class="spec-table">
+          <colgroup>
+            <col style="width: 30%">
+            <col style="width: 70%">
+          </colgroup>
+          <tbody id="specBody"></tbody>
+        </table>
+      </div>
+
+      <div class="tab-body" id="tab-review">
+        <ul class="review-list" id="reviewList"></ul>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-head">
+        <h2>你可能还想要</h2>
+        <p>同一个分类里的其它东西</p>
+      </div>
+      <div class="product-grid" id="relatedList"></div>
+    </section>
+  </main>
+
+  <!-- ================= 页脚 ================= -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-cols">
+        <div>
+          <h3>拾光小铺</h3>
+          <p>《Web 前端开发》课程作业里的小店。商品、价格、评价都是虚构的，页面上的功能是真实可点的。</p>
+        </div>
+        <div>
+          <h3>页面</h3>
+          <p>
+            <a href="index.html">首页</a><br>
+            <a href="list.html">全部商品</a><br>
+            <a href="cart.html">购物车</a><br>
+            <a href="login.html">登录</a> / <a href="register.html">注册</a><br>
+            <a href="about.html">关于我们</a>
+          </p>
+        </div>
+        <div>
+          <h3>联系</h3>
+          <p>
+            邮箱：shiguang@example.com<br>
+            地址：武汉工商学院 综合楼 401（虚构）<br>
+            时间：周一至周五 9:00 - 17:00
+          </p>
+        </div>
+      </div>
+      <p class="footer-bottom">© 2026 拾光小铺 · 本站仅用于课程演示，不涉及真实交易与支付</p>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" type="button">回到<br>顶部</button>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/detail.js"></script>
+</body>
+</html>

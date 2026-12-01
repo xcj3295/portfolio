@@ -1,0 +1,536 @@
+/* ============================================================
+   首页样式：轮播、分类入口、多媒体、说明文字、服务条
+   ============================================================ */
+
+/* ---------- 轮播 ---------- */
+.banner {
+  position: relative;
+  margin-top: 24px;
+  height: 380px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #efe9de;
+}
+
+.banner-track {
+  display: flex;
+  height: 100%;
+  transition: transform 0.5s ease;
+}
+
+.slide {
+  flex: 0 0 100%;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 24px;
+  padding: 0 56px;
+}
+
+.slide-a {
+  background: #efe6d6;
+}
+
+.slide-b {
+  background: #e5ebe6;
+}
+
+.slide-c {
+  background: #ebe4dc;
+}
+
+.eyebrow {
+  font-size: 12px;
+  letter-spacing: 4px;
+  color: var(--green);
+  margin-bottom: 12px;
+}
+
+.slide-title {
+  font-size: 38px;
+  line-height: 1.32;
+  letter-spacing: 2px;
+}
+
+.slide-desc {
+  margin-top: 16px;
+  max-width: 24em;
+  font-size: 14px;
+  color: #5f5a52;
+}
+
+.slide .btn {
+  margin-top: 26px;
+}
+
+.slide-media {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.slide-media img {
+  width: 300px;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 6px;
+  box-shadow: 0 16px 30px rgba(60, 48, 35, 0.16);
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* 每次切到这一屏，文字重新往上浮一次 */
+.slide.is-active .slide-text > * {
+  animation: rise 0.5s both;
+}
+
+.slide.is-active .slide-text > *:nth-child(2) {
+  animation-delay: 0.08s;
+}
+
+.slide.is-active .slide-text > *:nth-child(3) {
+  animation-delay: 0.16s;
+}
+
+.slide.is-active .slide-text > *:nth-child(4) {
+  animation-delay: 0.24s;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.banner-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: rgba(255, 253, 248, 0.9);
+  color: var(--green);
+  font-size: 20px;
+  line-height: 1;
+}
+
+.banner-arrow:hover {
+  background: #fff;
+}
+
+.banner-arrow.prev {
+  left: 16px;
+}
+
+.banner-arrow.next {
+  right: 16px;
+}
+
+.dots {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 4px;
+  background: #c6beae;
+  transition: width 0.25s, background 0.25s;
+}
+
+.dot.on {
+  width: 20px;
+  background: var(--green);
+}
+
+/* ---------- 分类入口 ---------- */
+.cat-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.cat-tile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 22px 20px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.cat-tile:hover {
+  border-color: var(--green);
+  box-shadow: var(--shadow);
+}
+
+.cat-tile strong {
+  font-size: 17px;
+  letter-spacing: 1px;
+}
+
+.cat-tile em {
+  font-style: normal;
+  font-size: 12px;
+  color: var(--sub);
+}
+
+.cat-tile b {
+  font-size: 22px;
+  font-weight: normal;
+  color: var(--green);
+}
+
+/* ---------- 多媒体 ---------- */
+.media-split {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.media-stage {
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #1f1d1a;
+}
+
+.media-stage video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.media-side {
+  padding-top: 4px;
+}
+
+.media-side h3 {
+  font-size: 16px;
+  letter-spacing: 1px;
+}
+
+.media-side h3 + p {
+  margin-top: 8px;
+}
+
+.media-side p {
+  font-size: 14px;
+  line-height: 1.9;
+  color: var(--sub);
+}
+
+.media-side p + p {
+  margin-top: 8px;
+}
+
+.audio-inline {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.audio-inline h3 {
+  font-size: 15px;
+  letter-spacing: 1px;
+}
+
+.audio-inline h3 span {
+  margin-left: 8px;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--sub);
+}
+
+.audio-inline p {
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--sub);
+}
+
+.audio-inline .btn {
+  margin-top: 12px;
+}
+
+/* ---------- 说明文字 ---------- */
+.note-block {
+  padding: 28px 30px;
+  background: var(--panel);
+  border-left: 3px solid var(--green);
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.note-block h2 {
+  font-size: 20px;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.note-block p {
+  font-size: 14px;
+  color: #4e4a44;
+  line-height: 1.9;
+}
+
+.note-block p + p {
+  margin-top: 10px;
+}
+
+/* ---------- 服务 ---------- */
+.service-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 40px;
+  padding: 22px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.service-row h3 {
+  font-size: 15px;
+  letter-spacing: 1px;
+}
+
+.service-row p {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--sub);
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 900px) {
+  .slide {
+    padding: 0 32px;
+  }
+
+  .slide-title {
+    font-size: 30px;
+  }
+
+  .slide-media img {
+    width: 220px;
+    height: 220px;
+  }
+
+  .banner {
+    height: 340px;
+  }
+
+  .media-split {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+}
+
+@media (max-width: 700px) {
+  .banner {
+    height: 300px;
+    margin-top: 16px;
+  }
+
+  .slide {
+    grid-template-columns: 1fr;
+    padding: 0 24px;
+  }
+
+  .slide-media {
+    display: none;
+  }
+
+  .slide-title {
+    font-size: 27px;
+  }
+
+  .slide-desc {
+    font-size: 13px;
+  }
+
+  /* 手机上箭头挪到右下角，左边留给标题 */
+  .banner-arrow {
+    top: auto;
+    bottom: 14px;
+    transform: none;
+    width: 28px;
+    height: 28px;
+    font-size: 15px;
+    background: rgba(255, 253, 248, 0.75);
+  }
+
+  .banner-arrow.prev {
+    left: auto;
+    right: 50px;
+  }
+
+  .banner-arrow.next {
+    right: 14px;
+  }
+
+  .dots {
+    left: 50%;
+    bottom: 10px;
+    transform: translateX(-50%);
+  }
+
+  .cat-row,
+  .service-row {
+    grid-template-columns: 1fr;
+  }
+
+  .cat-tile {
+    padding: 16px;
+  }
+
+  .note-block {
+    padding: 20px;
+  }
+}
+
+/* ---------- 最近看的 ---------- */
+.recent-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.recent-card {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  text-decoration: none;
+  color: var(--ink);
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.recent-card:hover {
+  border-color: var(--green);
+  transform: translateY(-2px);
+}
+
+.recent-card img {
+  width: 72px;
+  height: 72px;
+  flex: 0 0 72px;
+  object-fit: cover;
+  display: block;
+  border-radius: 6px;
+  background: #f2efe8;
+}
+
+.recent-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.recent-name {
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.recent-price {
+  color: var(--rust);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* 没浏览记录时整块隐藏，别留个空标题 */
+#recentSec[hidden] {
+  display: none;
+}
+
+/* ---------- 评价墙 ---------- */
+.quote-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.quote-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 18px 20px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--rust);
+  border-radius: var(--radius);
+}
+
+.quote-text {
+  font-size: 15px;
+  line-height: 1.85;
+  color: var(--ink);
+}
+
+.quote-meta {
+  margin-top: 14px;
+  font-size: 13px;
+  color: var(--sub);
+}
+
+.quote-meta a {
+  color: var(--green);
+  text-decoration: none;
+}
+
+.quote-meta a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 820px) {
+  .recent-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .quote-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 手机上“最近看的”一条一行，横着两块会把商品名挤断 */
+@media (max-width: 480px) {
+  .recent-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 四堆分类在中等屏幕上两栏，别挤成一列 */
+@media (max-width: 1100px) and (min-width: 641px) {
+  .cat-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

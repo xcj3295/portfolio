@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>拾光小铺 · 宿舍和书桌上用得上的那几样</title>
+  <meta name="description" content="拾光小铺是《Web 前端开发》课程作业里的一个静态购物网站，卖耳机、键盘、台灯、保温杯等十四件宿舍和书桌上用得上的东西。">
+  <link rel="icon" href="images/logo.svg">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/index.css">
+</head>
+
+<body>
+  <!-- ================= 页头 ================= -->
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="logo" href="index.html" title="拾光小铺首页">
+        <img src="images/logo.svg" alt="拾光小铺标志">
+        <span class="logo-text"><b>拾光小铺</b><i>SHIGUANG</i></span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="主导航">
+        <a class="nav-link active" href="index.html">首页</a>
+        <a class="nav-link" href="list.html">全部商品</a>
+        <a class="nav-link" href="about.html">关于我们</a>
+      </nav>
+
+      <div class="header-right">
+        <form class="search-box" action="list.html" method="get">
+          <input type="text" name="keyword" placeholder="搜商品" maxlength="20" aria-label="搜索商品">
+          <button type="submit" aria-label="搜索">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="M16.5 16.5 21 21"></path>
+            </svg>
+          </button>
+        </form>
+
+        <span class="user-area" id="userArea">
+          <a class="link-text" href="login.html">登录</a>
+          <a class="link-text" href="register.html">注册</a>
+        </span>
+
+        <a class="cart-btn" href="cart.html" title="购物车">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M3 4h2.2l2.2 11.5h11.2"></path>
+            <path d="M7.2 7h13.5l1.3 6.5"></path>
+            <circle cx="9" cy="19.5" r="1.5"></circle>
+            <circle cx="18" cy="19.5" r="1.5"></circle>
+          </svg>
+          购物车 <span class="cart-badge" id="cartBadge">0</span>
+        </a>
+
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="展开导航" aria-expanded="false">≡</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- ================= 首屏轮播 ================= -->
+    <section class="banner" id="banner">
+      <div class="banner-track" id="bannerTrack">
+        <article class="slide slide-a is-active">
+          <div class="slide-text">
+            <p class="eyebrow">开学第一周</p>
+            <h1 class="slide-title">先把桌面<br>收拾出来</h1>
+            <p class="slide-desc">台灯、键盘、杯子，三样东西摆好，坐下来的位置就定了。</p>
+            <a class="btn btn-primary" href="list.html?cat=desk">看桌面用品</a>
+          </div>
+          <div class="slide-media">
+            <img src="images/products/lamp.jpg" alt="护眼台灯">
+          </div>
+        </article>
+
+        <article class="slide slide-b">
+          <div class="slide-text">
+            <p class="eyebrow">图书馆必备</p>
+            <h1 class="slide-title">耳机戴上，<br>世界就安静了</h1>
+            <p class="slide-desc">降噪一开，旁边翻书、拉开椅子、走廊说话的声音都听不见了。</p>
+            <a class="btn btn-primary" href="list.html?cat=digital">看数码配件</a>
+          </div>
+          <div class="slide-media">
+            <img src="images/products/headphone.jpg" alt="云感降噪耳机">
+          </div>
+        </article>
+
+        <article class="slide slide-c">
+          <div class="slide-text">
+            <p class="eyebrow">周五下午</p>
+            <h1 class="slide-title">回趟家，<br>一个包就够</h1>
+            <p class="slide-desc">18 升，两套换洗衣服加一台 14 寸电脑，侧兜还能塞下水杯。</p>
+            <a class="btn btn-primary" href="list.html?cat=travel">看出行装备</a>
+          </div>
+          <div class="slide-media">
+            <img src="images/products/backpack.jpg" alt="通勤双肩包">
+          </div>
+        </article>
+      </div>
+
+      <button class="banner-arrow prev" id="bannerPrev" type="button" aria-label="上一张">‹</button>
+      <button class="banner-arrow next" id="bannerNext" type="button" aria-label="下一张">›</button>
+      <div class="dots" id="bannerDots">
+        <button class="dot on" type="button" data-index="0" aria-label="第 1 张"></button>
+        <button class="dot" type="button" data-index="1" aria-label="第 2 张"></button>
+        <button class="dot" type="button" data-index="2" aria-label="第 3 张"></button>
+      </div>
+    </section>
+
+    <!-- ================= 评价墙 ================= -->
+    <section class="sec">
+      <div class="sec-head">
+        <h2>买过的人怎么说</h2>
+        <p>从十四件的评价里挑了六句，原话照搬，一个字没改</p>
+      </div>
+      <div class="quote-row" id="quoteList"></div>
+    </section>
+
+    <!-- ================= 分类入口 ================= -->
+    <section class="sec">
+      <div class="sec-head">
+        <h2>按地方找</h2>
+        <p>十四件分成四堆，看看你需要哪一堆</p>
+      </div>
+      <div class="cat-row">
+        <a class="cat-tile" href="list.html?cat=digital">
+          <span><strong>数码配件</strong><br><em>耳机、键盘、鼠标、音箱、充电器</em></span>
+          <b>›</b>
+        </a>
+        <a class="cat-tile" href="list.html?cat=desk">
+          <span><strong>桌面用品</strong><br><em>台灯、笔记本、马克杯</em></span>
+          <b>›</b>
+        </a>
+        <a class="cat-tile" href="list.html?cat=travel">
+          <span><strong>出行装备</strong><br><em>双肩包、手表、托特包、墨镜</em></span>
+          <b>›</b>
+        </a>
+        <a class="cat-tile" href="list.html?cat=dorm">
+          <span><strong>宿舍生活</strong><br><em>保温杯、烧水壶</em></span>
+          <b>›</b>
+        </a>
+      </div>
+    </section>
+
+    <!-- ================= 本周上新 ================= -->
+    <section class="sec">
+      <div class="sec-head">
+        <h2>本周上新</h2>
+        <p>六件新到的，先摆四件出来；剩下的在全部商品里</p>
+        <a class="more" href="list.html">全部商品 ›</a>
+      </div>
+      <div class="product-grid" id="newList"></div>
+    </section>
+
+    <!-- ================= 本周卖得好的 ================= -->
+    <section class="sec">
+      <div class="sec-head">
+        <h2>这周卖得好的</h2>
+        <p>按最近三十天的销量排的</p>
+        <a class="more" href="list.html">全部商品 ›</a>
+      </div>
+      <div class="product-grid" id="hotList"></div>
+    </section>
+
+    <!-- ================= 最近看的（浏览器里有记录才显示） ================= -->
+    <section class="sec" id="recentSec" hidden>
+      <div class="sec-head">
+        <h2>你最近看的</h2>
+        <p>存在这台电脑的浏览器里，换一台就没了</p>
+      </div>
+      <div class="recent-row" id="recentList"></div>
+    </section>
+
+    <!-- ================= 多媒体 ================= -->
+    <section class="sec">
+      <div class="sec-head">
+        <h2>12 秒的片子和一截背景音</h2>
+        <p>片段是从素材站下的实拍，拼在一起的；曲子是旧的。都不是我们拍的</p>
+      </div>
+
+      <div class="media-split">
+        <div class="media-stage">
+          <video src="media/promo.mp4" poster="media/promo-poster.jpg" controls preload="metadata" playsinline>
+            你的浏览器不支持视频标签，可以换用 Chrome 或 Edge 打开。
+          </video>
+        </div>
+
+        <aside class="media-side">
+          <h3>这段片子</h3>
+          <p>前半段是桌上摊开的本子、笔和一堆笔芯，后半段有人坐下来，在桌前用电脑。没配字幕，也没加解说。</p>
+          <p>素材是 Mixkit 上的两条实拍，各剪了一截，用 ffmpeg 交叉淡入拼成 12 秒。原片不是店里拍的，我们也没往上加字幕和旁白。</p>
+
+          <div class="audio-inline">
+            <h3>背景音乐<span>30 秒，循环</span></h3>
+            <p>旧作业留下的素材库曲子，来源记不清了，只在课程演示里放。</p>
+            <audio id="bgm" src="media/bgm.mp3" loop preload="none"></audio>
+            <button class="btn btn-line" id="bgmBtn" type="button">播放音乐</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= 小店说明 ================= -->
+    <section class="sec note-block">
+      <h2>为什么上新慢</h2>
+      <p>现在货架上十四件。每一件进货之前，我自己先用两周，用着别扭的退回去，留下的才上架。这学期添了六件，其中两件退过一回：一个塑料收纳盒卡扣太脆，一个充电宝充到 80% 就烫手。</p>
+      <p>价格直接标在图片下面，没有先涨后降那一套。全店只有一档活动：满 199 减 20，结算的时候自动扣，不用凑单券。</p>
+    </section>
+
+    <!-- ================= 服务 ================= -->
+    <section class="service-row">
+      <div>
+        <h3>满 199 减 20</h3>
+        <p>全站通用，购物车里自动算，不用领券。</p>
+      </div>
+      <div>
+        <h3>七天无理由</h3>
+        <p>没拆封、没磕碰就能寄回来，运费我们出。</p>
+      </div>
+      <div>
+        <h3>校内自提</h3>
+        <p>每周三、五下午在图书馆一楼门口，报手机号取货。</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= 页脚 ================= -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-cols">
+        <div>
+          <h3>拾光小铺</h3>
+          <p>《Web 前端开发》课程作业里的小店。商品、价格、评价都是虚构的，页面上的功能是真实可点的。</p>
+        </div>
+        <div>
+          <h3>页面</h3>
+          <p>
+            <a href="index.html">首页</a><br>
+            <a href="list.html">全部商品</a><br>
+            <a href="cart.html">购物车</a><br>
+            <a href="login.html">登录</a> / <a href="register.html">注册</a><br>
+            <a href="about.html">关于我们</a>
+          </p>
+        </div>
+        <div>
+          <h3>联系</h3>
+          <p>
+            邮箱：shiguang@example.com<br>
+            地址：武汉工商学院 综合楼 401（虚构）<br>
+            时间：周一至周五 9:00 - 17:00
+          </p>
+        </div>
+      </div>
+      <p class="footer-bottom">© 2026 拾光小铺 · 本站仅用于课程演示，不涉及真实交易与支付</p>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" type="button">回到<br>顶部</button>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/index.js"></script>
+</body>
+</html>
