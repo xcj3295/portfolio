@@ -1,0 +1,202 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>肖昌金 · 作品集 | 软件测试 / 测试开发</title>
+<meta name="description" content="肖昌金的作品集：医疗健康系统测试工程（339 条用例 · 100% 通过 · 90.42% 行覆盖率）与纯静态电商前端。">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <div class="brand"><b>肖昌金</b><span>作品集 / Portfolio</span></div>
+    <ul>
+      <li><a href="#projects">项目</a></li>
+      <li><a href="#skills">能力</a></li>
+      <li><a href="#contact">联系</a></li>
+      <li><a href="简历-含照片.pdf">简历 PDF</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">软件测试 · 测试开发实习生</p>
+    <h1>肖昌金</h1>
+    <p class="role">2027 届 · 武汉工商学院 · 数据科学与大数据技术 · <em>求职中</em></p>
+    <p class="lead">
+      我做的事情可以概括成一句话：把「看着能用」变成「可以证明能用」。医疗健康系统里我搭了白盒 + 黑盒 + 数据三层测试，
+      339 条用例全绿、行覆盖率 90.42%，并揪出两个会让系统直接不可用的严重缺陷；前端项目里我把每个边界值都跑了一遍。
+    </p>
+    <div class="meta">
+      <span><b>17764248463</b></span>
+      <span>3295366924@qq.com</span>
+      <span>现居 武汉</span>
+      <span>期望城市 武汉 / 长沙 / 南昌 / 重庆</span>
+      <span>可实习 5 天/周</span>
+    </div>
+    <div class="btns">
+      <a class="btn" href="cases/medhealth.html">看医疗系统测试案例</a>
+      <a class="btn ghost" href="projects/shiguang/index.html" target="_blank" rel="noopener">打开拾光小铺（直接可跑）</a>
+      <a class="btn ghost" href="简历-含照片.pdf" target="_blank" rel="noopener">下载简历 PDF</a>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>339</b><span>自动化用例，通过率 100%</span></div>
+      <div class="stat"><b>90.42%</b><span>被测代码行覆盖率</span></div>
+      <div class="stat"><b>6</b><span>提交缺陷，含 2 个严重级</span></div>
+      <div class="stat"><b>3 层</b><span>白盒 / 黑盒 / 数据测试</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="projects">
+  <div class="wrap">
+    <h2>项目<small>两个能跑、能查、能被追问的作品</small></h2>
+
+    <article class="card">
+      <div class="shot"><a href="cases/medhealth.html"><img src="assets/med-dashboard.png" alt="医疗健康系统工作台"></a></div>
+      <div>
+        <h3><a href="cases/medhealth.html">医疗健康数据挖掘与疾病风险预测系统 · 测试工程</a></h3>
+        <p class="when">2026.09 – 2026.11 ｜ 角色：测试设计与自动化（白盒 / 黑盒 / 数据）</p>
+        <p><strong>系统：</strong>社区卫生服务中心的健康档案、统计分析、疾病风险预测、干预建议、健康报告六大模块；后端 Spring Boot 3.2.5 + JPA + MySQL 8.0，数据库 19 表 / 183 字段 / 30 外键 / 46 CHECK，模拟数据 3.1 万行（1000 居民 / 1731 次体检 / 17310 条指标明细）。</p>
+        <p><strong>我做的：</strong>独立搭三层测试体系——白盒 184 条打穿评分卡与阈值边界，黑盒 121 条在随机端口起真实服务验接口契约与端到端链路，数据 34 条构造非法插入验证约束真的生效；一键执行自动产出 Markdown 测试报告与 Excel 用例清单。</p>
+        <p><strong>结果：</strong>339 条用例全部通过，行覆盖率 90.42%；提交 6 个缺陷（D-01 路由导致 7 个页面白屏、D-06 居民账号未绑定档案），全部修复并回归。</p>
+        <div class="tags">
+          <span class="tag">Python 3.12</span><span class="tag">unittest</span><span class="tag">HTTP 接口测试</span>
+          <span class="tag">SQLite / MySQL</span><span class="tag">覆盖率统计</span><span class="tag">Spring Boot</span>
+          <span class="tag">Excel 报告</span>
+        </div>
+        <div class="btns">
+          <a class="btn sm" href="cases/medhealth.html">案例详情</a>
+          <a class="btn sm ghost" href="cases/测试报告.md" target="_blank" rel="noopener">测试报告</a>
+          <a class="btn sm ghost" href="cases/测试用例清单.xlsx" target="_blank" rel="noopener">用例清单</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="shot"><a href="cases/shiguang.html"><img src="assets/shiguang-home.png" alt="拾光小铺首页"></a></div>
+      <div>
+        <h3><a href="cases/shiguang.html">拾光小铺 · 纯静态电商前端</a></h3>
+        <p class="when">2026.10 – 2026.11 ｜ 角色：前端开发 + 自测</p>
+        <p><strong>系统：</strong>无框架、无后端、无构建工具的 7 页面购物站（首页 / 列表 / 详情 / 购物车 / 登录 / 注册 / 关于），14 件商品 4 个分类，用 localStorage 当数据层，零依赖双击即开。</p>
+        <p><strong>我做的：</strong>轮播（按钮 / 圆点 / 方向键 / 悬停暂停）、筛选搜索与四种排序、购物车满 199 减 20 与角标联动、详情页三标签与 1–10 步进器、注册页 9 项校验（正则、两次密码一致、省市联动、canvas 验证码）。</p>
+        <p><strong>结果：</strong>按边界值逐项自测数量步进、金额满减、非法商品 id 兜底、清空缓存后登录态失效等易错分支，形成可复现的自测清单；全部页面骨架手写，无 CDN、可离线运行。</p>
+        <div class="tags">
+          <span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">原生 JavaScript</span>
+          <span class="tag">Canvas</span><span class="tag">localStorage</span><span class="tag">正则校验</span>
+        </div>
+        <div class="btns">
+          <a class="btn sm" href="projects/shiguang/index.html" target="_blank" rel="noopener">直接打开站点</a>
+          <a class="btn sm ghost" href="cases/shiguang.html">案例详情</a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>能力清单<small>写在简历上的每一条，都能被追问到底</small></h2>
+    <div class="skills">
+      <div class="skill">
+        <h4>测试设计</h4>
+        <ul>
+          <li>等价类划分、边界值分析、判定表、场景法</li>
+          <li>白盒按语句 / 分支 / 边界设计用例</li>
+          <li>接口契约、状态流转、端到端链路</li>
+          <li>缺陷分级、复现路径、修复回归</li>
+        </ul>
+      </div>
+      <div class="skill">
+        <h4>自动化与工具</h4>
+        <ul>
+          <li>Python unittest 用例组织与断言</li>
+          <li>urllib / requests 接口脚本</li>
+          <li>自建行覆盖率统计与一键执行框架</li>
+          <li>Git · Linux 命令与日志排查</li>
+        </ul>
+      </div>
+      <div class="skill">
+        <h4>编程</h4>
+        <ul>
+          <li>Python：装饰器、OOP、异常与文件处理</li>
+          <li>Java：读懂 Spring Boot 三层结构</li>
+          <li>JUnit 单元测试与 Mock 思路</li>
+          <li>HTML / CSS / 原生 JavaScript</li>
+        </ul>
+      </div>
+      <div class="skill">
+        <h4>数据库</h4>
+        <ul>
+          <li>MySQL / SQLite：多表关联、分组聚合</li>
+          <li>CHECK / 外键 / 唯一键约束验证</li>
+          <li>慢 SQL 与索引基础</li>
+          <li>3 万行模拟数据的装载与统计核对</li>
+        </ul>
+      </div>
+      <div class="skill">
+        <h4>数据能力</h4>
+        <ul>
+          <li>Pandas 清洗、缺失与异常值处理</li>
+          <li>Matplotlib / Tableau 可视化核对</li>
+          <li>Hadoop / Hive / Spark 基础</li>
+          <li>口径与一致性校验</li>
+        </ul>
+      </div>
+      <div class="skill">
+        <h4>其他</h4>
+        <ul>
+          <li>接口文档阅读与契约对齐</li>
+          <li>Markdown / Excel 测试报告撰写</li>
+          <li>离线可运行的原型交付</li>
+          <li>AI 编码工具辅助 + 人工复核</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <h2>联系方式<small>随时可以聊，一周内可到岗实习</small></h2>
+    <div class="skills" style="grid-template-columns:repeat(2,1fr)">
+      <div class="skill">
+        <h4>直接联系</h4>
+        <ul>
+          <li>电话 / 微信：17764248463</li>
+          <li>邮箱：3295366924@qq.com</li>
+          <li>现居：武汉市</li>
+        </ul>
+      </div>
+      <div class="skill">
+        <h4>求职意向</h4>
+        <ul>
+          <li>软件测试工程师 / 测试开发实习生</li>
+          <li>期望城市：武汉、长沙、南昌、重庆</li>
+          <li>期望薪资：6–8K</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout" style="margin-top:26px">
+      想看代码和报告的话：<a href="cases/medhealth.html">医疗系统测试案例</a> ·
+      <a href="cases/测试报告.md" target="_blank" rel="noopener">完整测试报告</a> ·
+      <a href="cases/测试用例清单.xlsx" target="_blank" rel="noopener">339 条用例明细（Excel）</a> ·
+      <a href="简历-含照片.pdf" target="_blank" rel="noopener">一页简历</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 肖昌金 · 作品集</span>
+    <span>本站为纯静态页面，可直接部署到 GitHub Pages / 任意静态托管</span>
+  </div>
+</footer>
+
+</body>
+</html>
+

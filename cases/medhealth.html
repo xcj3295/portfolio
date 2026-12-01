@@ -1,0 +1,164 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>医疗健康系统 · 测试工程案例 | 肖昌金</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <div class="brand"><b>肖昌金</b><span>作品集 / Portfolio</span></div>
+    <ul>
+      <li><a href="../index.html#projects">项目</a></li>
+      <li><a href="../index.html#skills">能力</a></li>
+      <li><a href="../简历-含照片.pdf">简历 PDF</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="wrap">
+  <p class="crumbs"><a href="../index.html">作品集</a> / 项目案例 / 医疗健康系统测试工程</p>
+
+  <div class="case-head">
+    <h1>医疗健康数据挖掘与疾病风险预测系统 · 测试工程</h1>
+    <p>社区卫生服务场景的健康档案、统计分析、疾病风险预测、干预建议与健康报告系统。<br>
+       我负责把它的质量保障做成一套可重复执行的工程：白盒 + 黑盒 + 数据三层测试，一条命令跑完、自动出报告。</p>
+    <div class="facts">
+      <div class="fact"><b>339</b><span>用例 / 100% 通过</span></div>
+      <div class="fact"><b>90.42%</b><span>行覆盖率 1472/1628</span></div>
+      <div class="fact"><b>75.24s</b><span>全量执行耗时</span></div>
+      <div class="fact"><b>6</b><span>缺陷（严重 2 / 一般 3 / 轻微 1）</span></div>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>一、被测系统<small>先搞清楚测什么，再决定怎么测</small></h2>
+    <table>
+      <tr><th style="width:150px">维度</th><th>内容</th></tr>
+      <tr><td>业务模块</td><td>健康档案管理、健康统计分析、疾病风险预测、干预建议、健康报告、数据质量</td></tr>
+      <tr><td>技术架构</td><td>Spring Boot 3.2.5 + Spring Data JPA + MySQL 8.0，5 个 REST 控制器 / 15 个实体 / 15 个仓储</td></tr>
+      <tr><td>数据库</td><td>19 张表 / 183 字段 / 30 个外键 / 46 个 CHECK 约束</td></tr>
+      <tr><td>模拟数据</td><td>1000 名居民 · 1731 次体检 · 17310 条指标明细，合计 31471 行</td></tr>
+      <tr><td>被测版本</td><td>Python + SQLite 复刻版（接口路径、返回结构 <code>{code,message,data}</code>、评分卡系数与阈值顺序与 Java 版逐条对齐，零依赖可运行）</td></tr>
+    </table>
+
+    <div class="shots">
+      <figure><img src="../assets/med-dashboard.png" alt="工作台"><figcaption>工作台：6 个 KPI、风险等级分布、体检量趋势、高风险预警</figcaption></figure>
+      <figure><img src="../assets/med-prediction.png" alt="风险预测"><figcaption>疾病风险预测：8 个模型、阈值在线配置、现场计算概率</figcaption></figure>
+      <figure><img src="../assets/med-report.png" alt="健康报告"><figcaption>健康报告：个人 / 群体报告生成与发放登记</figcaption></figure>
+      <figure><img src="../assets/med-quality.png" alt="数据质量"><figcaption>数据质量：16 项完整性自检与逐表规模核对</figcaption></figure>
+    </div>
+
+    <h2 style="margin-top:44px">二、测试策略<small>三类测试边界分明，各自能发现对方发现不了的问题</small></h2>
+    <table>
+      <tr><th style="width:96px">类型</th><th style="width:110px">用例数</th><th>做法</th><th>关注点</th></tr>
+      <tr><td>白盒</td><td class="num">184</td><td>直接 import 业务函数与服务类，用临时数据库副本隔离</td><td>分支 / 边界 / 异常路径、写库与校验顺序、行覆盖率</td></tr>
+      <tr><td>黑盒</td><td class="num">121</td><td>随机端口起真实 HTTP 服务，只通过请求与响应断言，不 import 业务代码</td><td>接口契约、等价类与边界值、状态流转、端到端链路</td></tr>
+      <tr><td>数据</td><td class="num">34</td><td>只查数据库，不写业务逻辑</td><td>CHECK / 唯一键 / 外键是否真生效、规模与分布、派生字段一致性、口径与业务规则</td></tr>
+    </table>
+
+    <h2 style="margin-top:44px">三、几个具体测法<small>面试最容易被追问的部分</small></h2>
+    <table>
+      <tr><th style="width:170px">被测对象</th><th>怎么测的</th></tr>
+      <tr><td>风险评分卡</td><td>7 个特征的单调性（指标变大风险不应变小）、吸烟四档、概率区间 0.05–99.5 的截断、HALF_UP 舍入，逐档断言而不是只测一个正常值</td></tr>
+      <tr><td>等级判定</td><td>阈值「等于」时的归属规则（等于阈值归入下一档）、空值、越界、自定义阈值，边界点连续取三档</td></tr>
+      <tr><td>体检指标校验</td><td>12 项指标各自上下界与越界、组合约束（舒张压 &lt; 收缩压）、校验顺序（先范围后组合，报错信息不能串）</td></tr>
+      <tr><td>干预建议规则</td><td>规则优先级取最小值、停用规则跳过、30 / 90 天复查间隔、跨月与跨零点的日期计算</td></tr>
+      <tr><td>接口契约</td><td>统一返回结构、404 / 405 / 400 异常通道、静态资源与目录穿越</td></tr>
+      <tr><td>状态流转</td><td>预测确认、建议确认、复查排期、报告发放（状态 1 → 2），非法状态跳转必须被拒绝</td></tr>
+      <tr><td>数据库约束</td><td>构造非法数据直接 INSERT，验证 CHECK / 外键 / 唯一键真的拦住，而不是只写在 DDL 里</td></tr>
+    </table>
+
+    <h2 style="margin-top:44px">四、执行结果<small>一条命令：python tests/run_tests.py</small></h2>
+    <table>
+      <tr><th>套件</th><th>覆盖内容</th><th class="num">用例</th><th class="num">通过</th><th class="num">失败</th><th class="num">耗时</th></tr>
+      <tr><td>白盒测试</td><td>直接调用业务函数与服务层，按分支与边界覆盖</td><td class="num">184</td><td class="num">184</td><td class="num">0</td><td class="num">67.37s</td></tr>
+      <tr><td>数据测试</td><td>校验模拟数据是否满足建表约束与业务规则</td><td class="num">34</td><td class="num">34</td><td class="num">0</td><td class="num">2.54s</td></tr>
+      <tr><td>黑盒测试</td><td>只通过 HTTP 接口验证，不依赖内部实现</td><td class="num">121</td><td class="num">121</td><td class="num">0</td><td class="num">4.39s</td></tr>
+      <tr><td><strong>合计</strong></td><td>—</td><td class="num"><strong>339</strong></td><td class="num"><strong>339</strong></td><td class="num">0</td><td class="num"><strong>75.24s</strong></td></tr>
+    </table>
+
+    <table>
+      <tr><th>模块</th><th class="num">可执行行</th><th class="num">已覆盖</th><th class="num">覆盖率</th></tr>
+      <tr><td>backend/api.py</td><td class="num">237</td><td class="num">225</td><td class="num">94.94%</td></tr>
+      <tr><td>backend/services.py</td><td class="num">627</td><td class="num">589</td><td class="num">93.94%</td></tr>
+      <tr><td>backend/rules.py</td><td class="num">173</td><td class="num">163</td><td class="num">94.22%</td></tr>
+      <tr><td>backend/seed_loader.py</td><td class="num">389</td><td class="num">335</td><td class="num">86.12%</td></tr>
+      <tr><td>backend/db.py</td><td class="num">54</td><td class="num">49</td><td class="num">90.74%</td></tr>
+      <tr><td>backend/app.py</td><td class="num">138</td><td class="num">102</td><td class="num">73.91%</td></tr>
+      <tr><td><strong>合计</strong></td><td class="num"><strong>1628</strong></td><td class="num"><strong>1472</strong></td><td class="num"><strong>90.42%</strong></td></tr>
+    </table>
+
+    <h2 style="margin-top:44px">五、缺陷记录<small>6 条，每条都写清了怎么发现、影响多大、怎么验证</small></h2>
+    <table>
+      <tr><th style="width:66px">编号</th><th style="width:66px">级别</th><th>问题</th><th>影响</th><th>处理</th></tr>
+      <tr>
+        <td>D-01</td><td><span class="sev h">严重</span></td>
+        <td>路由把导航项当成页面对象，进入任何页面都报 <code>page.render is not a function</code></td>
+        <td>登录后 7 个页面全部白屏</td>
+        <td>路由改为取 <code>navItem.page</code> 并增加 render 存在性判断，增加截图回归</td>
+      </tr>
+      <tr>
+        <td>D-06</td><td><span class="sev h">严重</span></td>
+        <td>交付的 <code>02_seed.sql</code> 中 8 个居民账号 <code>resident_id</code> 全为 NULL</td>
+        <td>居民登录后定位不到本人档案，「我的档案」与报告查询失效</td>
+        <td>新增补丁脚本按姓名绑定档案，装载时自动执行，原始交付脚本未改动、可随时复核</td>
+      </tr>
+      <tr>
+        <td>D-03</td><td><span class="sev m">一般</span></td>
+        <td>体检日期早于建档日期未被服务层拦截，只能靠事后自检发现</td>
+        <td>可产生「先体检后建档」的非法时间线数据</td>
+        <td>补前置校验，并同步补黑盒用例</td>
+      </tr>
+      <tr>
+        <td>D-04</td><td><span class="sev m">一般</span></td>
+        <td>群体报告口径只有 3 个分支，高血压 / 糖尿病人群口径落空</td>
+        <td>两个口径生成 0 人报告</td>
+        <td>补齐 5 个口径，人数改由 SQL 实算并与摘要样本量核对</td>
+      </tr>
+      <tr>
+        <td>D-02</td><td><span class="sev m">一般</span></td>
+        <td>复查提醒 30 / 90 天规则按预测日校验时出现 91 / 31 天偏差</td>
+        <td>若按预测日推断会误判 105 条数据违规</td>
+        <td>确认真实规则以「建议生成日」为基准（跨零点 +1 天），修正自检口径</td>
+      </tr>
+      <tr>
+        <td>D-05</td><td><span class="sev l">轻微</span></td>
+        <td>档案详情页未回显最近一次风险等级，显示「未预测」</td>
+        <td>高风险居民在详情页看不到等级</td>
+        <td>查询补最新有效预测的等级与概率</td>
+      </tr>
+    </table>
+
+    <div class="callout">
+      <strong>面试可以展开讲的两个点：</strong>① D-06 我没改别人的交付脚本，而是加载时执行补丁并保留复核路径——测试要能证明问题，也要让结论可追溯；
+      ② D-02 最后是<em>测试口径</em>错了而不是数据错了，说明用例预期本身也要被质疑。
+    </div>
+
+    <h2 style="margin-top:44px">六、怎么跑起来<small>零依赖：不需要 JDK、Maven、MySQL 或任何第三方 Python 包</small></h2>
+    <div class="hint">cd 作品集\projects\med-health-web<br>python run_server.py&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# 浏览器打开 http://127.0.0.1:8080<br>python tests\run_tests.py&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# 跑全部三层测试并生成报告</div>
+    <p class="note">演示账号：admin / doctor01 / resident01，口令统一 <code>password</code>。Windows 也可直接双击 <code>启动系统.bat</code>、<code>执行测试.bat</code>。</p>
+
+    <div class="btns" style="margin-top:22px">
+      <a class="btn" href="测试报告.md" target="_blank" rel="noopener">完整测试报告（Markdown）</a>
+      <a class="btn ghost" href="测试用例清单.xlsx" target="_blank" rel="noopener">339 条用例明细（Excel）</a>
+      <a class="btn ghost" href="../index.html">返回作品集</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 肖昌金</span>
+    <span>17764248463 · 3295366924@qq.com</span>
+  </div>
+</footer>
+
+</body>
+</html>
+
